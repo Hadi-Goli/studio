@@ -1,0 +1,11 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "landing-hero",
+      "description": "High resolution architectural landscape for testing image processing",
+      "imageUrl": "https://picsum.photos/seed/flexfit/1200/800",
+      "imageHint": "landscape architecture"
+    }
+  ]
+}
