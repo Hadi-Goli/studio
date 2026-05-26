@@ -8,4 +8,4 @@ Precision mobile-first image resizer with mathematical interpolation.
 2.  Run `npm install`.
 3.  Run `npm run dev`.
 
-This project was built using Firebase Studio.
+This project was built using Firebase Studio. 
