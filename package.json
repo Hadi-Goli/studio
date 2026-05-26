@@ -1,7 +1,9 @@
+
 {
   "name": "bava-canvas",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
+  "description": "Precision mobile-first image resizer with mathematical interpolation.",
   "scripts": {
     "dev": "next dev --turbopack -p 9002",
     "genkit:dev": "genkit start -- tsx src/ai/dev.ts",
