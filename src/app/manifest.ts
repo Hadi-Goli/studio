@@ -1,10 +1,9 @@
-
 import { MetadataRoute } from 'next'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'FlexFit Canvas',
-    short_name: 'FlexFit',
+    name: 'Bava Canvas',
+    short_name: 'Bava',
     description: 'Precision mobile-first image resizer with mathematical interpolation.',
     start_url: '/',
     display: 'standalone',
@@ -12,13 +11,13 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: '#5c6ef2',
     icons: [
       {
-        src: 'https://picsum.photos/seed/flexfit-icon/192/192',
+        src: 'https://picsum.photos/seed/bava-icon/192/192',
         sizes: '192x192',
         type: 'image/png',
         purpose: 'maskable'
       },
       {
-        src: 'https://picsum.photos/seed/flexfit-icon/512/512',
+        src: 'https://picsum.photos/seed/bava-icon/512/512',
         sizes: '512x512',
         type: 'image/png'
       }

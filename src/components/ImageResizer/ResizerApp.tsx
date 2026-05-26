@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useRef } from 'react';
@@ -38,10 +37,6 @@ export default function ResizerApp() {
     if (!image) return;
 
     // High fidelity export logic:
-    // Render at original image scale, but constrained to the target frame's ASPECT RATIO.
-    // We maintain target ratio but scale everything up to the largest possible source dimension.
-    
-    // We define target frame size based on the image's bounding box and chosen ratio
     let targetW = image.width;
     let targetH = targetW / ratio;
     
@@ -57,16 +52,9 @@ export default function ResizerApp() {
       slider
     );
 
-    // Using the same workspace offset logic (here we can just center or use current if we tracked it)
-    // To keep it simple, we use centering for high-res export as a baseline or 
-    // in a real app, we'd pass the normalized offset from Workspace.
-    // For this version, let's assume we center if the image is smaller than frame.
     const scaledW = image.width * scaleX;
     const scaledH = image.height * scaleY;
     
-    // For export, we replicate the visual clamped offset but scaled to source.
-    // Since Workspace handles UI-scale offsets, we'd ideally normalize them.
-    // Let's assume centering for simplicity in this MVP version of Export.
     const exportX = (targetW - scaledW) / 2;
     const exportY = (targetH - scaledH) / 2;
 
@@ -85,7 +73,7 @@ export default function ResizerApp() {
     ctx.drawImage(image, exportX, exportY, scaledW, scaledH);
 
     const link = document.createElement('a');
-    link.download = `flexfit-${Date.now()}.png`;
+    link.download = `bava-canvas-${Date.now()}.png`;
     link.href = canvas.toDataURL('image/png', 1.0);
     link.click();
     
@@ -94,7 +82,6 @@ export default function ResizerApp() {
 
   return (
     <div className="flex flex-col h-full w-full bg-background overflow-hidden">
-      {/* Invisible file input */}
       <input 
         type="file" 
         ref={fileInputRef} 
@@ -106,9 +93,9 @@ export default function ResizerApp() {
       <header className="px-6 py-4 border-b border-white/5 bg-card/50 flex justify-between items-center shrink-0">
         <div className="flex items-center gap-2">
           <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center shadow-lg shadow-primary/20">
-            <span className="text-white font-bold text-lg">F</span>
+            <span className="text-white font-bold text-lg">B</span>
           </div>
-          <h1 className="font-headline font-bold text-lg tracking-tight">FlexFit <span className="text-primary">Canvas</span></h1>
+          <h1 className="font-headline font-bold text-lg tracking-tight">Bava <span className="text-primary">Canvas</span></h1>
         </div>
         <div className="text-[10px] font-code text-muted-foreground bg-white/5 px-2 py-1 rounded border border-white/5">
           v1.0.0-OFFLINE

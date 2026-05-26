@@ -1,4 +1,4 @@
-# FlexFit Canvas
+# Bava Canvas
 
 Precision mobile-first image resizer with mathematical interpolation.
 
