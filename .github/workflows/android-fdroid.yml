@@ -66,11 +66,15 @@ jobs:
           ./gradlew assembleDebug
 
       # نصب ابزارهای رسمی اف‌دروید روی اوبونتوی گیت‌هاب اکشن
+      # نصب ابزارهای رسمی اف‌دروید و آپدیت اجباری هسته پایتونی آن
       - name: Install official F-Droid server tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y fdroidserver apksigner default-jdk
-
+          sudo apt-get install -y fdroidserver apksigner default-jdk python3-pip
+          
+          # آپدیت کتابخانه Androguard به جدیدترین نسخه برای پشتیبانی از APKهای مدرن
+          sudo pip3 install --upgrade androguard --break-system-packages
+          
       # ساخت کاتالوگ کاملاً اصولی با استفاده از دستورات بومی اف‌دروید
       # ساخت کاتالوگ کاملاً اصولی با استفاده از دستورات بومی اف‌دروید
       - name: Generate F-Droid Repo
@@ -86,7 +90,7 @@ jobs:
           
           # آپدیت مخزن (این دستور تمام فایل‌های index-v2.json را می‌سازد)
           fdroid update --create-metadata
-          
+
       # آپلود مستقیم پوشه ساخته شده با اکشن‌های رسمی گیت‌هاب
       - name: Upload artifact for GitHub Pages
         uses: actions/upload-pages-artifact@v3
