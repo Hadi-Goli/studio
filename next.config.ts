@@ -1,6 +1,10 @@
 import type {NextConfig} from 'next';
 
 const nextConfig: NextConfig = {
+  output: 'export', // این خط را حتماً اضافه کن
+  images: {
+    unoptimized: true, // برای اینکه در حالت static به مشکل نخوری
+  },
   /* config options here */
   typescript: {
     ignoreBuildErrors: true,
