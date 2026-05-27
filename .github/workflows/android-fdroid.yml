@@ -73,8 +73,8 @@ jobs:
           sudo apt-get install -y fdroidserver apksigner default-jdk python3-pip
           
           # آپدیت کتابخانه Androguard به جدیدترین نسخه برای پشتیبانی از APKهای مدرن
-          sudo pip3 install --upgrade androguard --break-system-packages
-          
+          sudo pip3 install --upgrade --ignore-installed androguard --break-system-packages
+
       # ساخت کاتالوگ کاملاً اصولی با استفاده از دستورات بومی اف‌دروید
       # ساخت کاتالوگ کاملاً اصولی با استفاده از دستورات بومی اف‌دروید
       - name: Generate F-Droid Repo
