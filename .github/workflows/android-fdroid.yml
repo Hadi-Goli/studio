@@ -64,7 +64,7 @@ jobs:
           
           chmod +x gradlew
           ./gradlew assembleDebug
-          
+
       # نصب ابزارهای رسمی اف‌دروید روی اوبونتوی گیت‌هاب اکشن
       - name: Install official F-Droid server tools
         run: |
@@ -72,20 +72,21 @@ jobs:
           sudo apt-get install -y fdroidserver apksigner default-jdk
 
       # ساخت کاتالوگ کاملاً اصولی با استفاده از دستورات بومی اف‌دروید
+      # ساخت کاتالوگ کاملاً اصولی با استفاده از دستورات بومی اف‌دروید
       - name: Generate F-Droid Repo
         run: |
           mkdir -p public_html
           cd public_html
           
-          # مقداردهی اولیه مخزن اف‌دروید (ساخت خودکار کلید امنیتی و ساختار پوشه‌ها)
-          fdroid init --dname "CN=Bava Canvas, OU=App Repo"
+          # مقداردهی اولیه مخزن اف‌دروید (ساخت خودکار کلید امنیتی)
+          fdroid init -d "CN=Bava Canvas, OU=App Repo"
           
           # کپی کردن فایل بیلد شده در پوشه مخزن
           cp ../android/app/build/outputs/apk/debug/app-debug.apk repo/
           
-          # آپدیت مخزن (این دستور تمام فایل‌های index-v2.json، تصاویر و هش‌ها را می‌سازد)
+          # آپدیت مخزن (این دستور تمام فایل‌های index-v2.json را می‌سازد)
           fdroid update --create-metadata
-
+          
       # آپلود مستقیم پوشه ساخته شده با اکشن‌های رسمی گیت‌هاب
       - name: Upload artifact for GitHub Pages
         uses: actions/upload-pages-artifact@v3
