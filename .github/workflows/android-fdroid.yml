@@ -13,8 +13,8 @@ permissions:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
-    env: 
-      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true 
 
     steps:
       - name: Checkout Code
@@ -48,10 +48,8 @@ jobs:
       - name: Build APK with Gradle
         run: |
           cd android
-          
-          # تزریق کدهای رفع تداخل کاتلین به تنظیمات گریدل
+          # اعمال اصلاحیه کاتلین
           cat << 'EOF' >> build.gradle
-          
           allprojects {
               configurations.all {
                   resolutionStrategy {
@@ -62,40 +60,22 @@ jobs:
           }
           EOF
           
+          # اعمال ورژن‌بندی خودکار
+          APP_VERSION=$(node -p "require('../package.json').version")
+          RUN_NUM=${{ github.run_number }}
+          sed -i "s/versionCode 1/versionCode $RUN_NUM/g" app/build.gradle
+          sed -i "s/versionName \"1.0\"/versionName \"$APP_VERSION\"/g" app/build.gradle
+          
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      # نصب ابزارهای رسمی اف‌دروید روی اوبونتوی گیت‌هاب اکشن
-      # نصب ابزارهای رسمی اف‌دروید و آپدیت اجباری هسته پایتونی آن
-      - name: Install official F-Droid server tools
+      # به جای استفاده از fdroidserver، فقط فایل را در ساختار صفحات گیت‌هاب می‌گذاریم
+      - name: Deploy to GitHub Pages
         run: |
-          sudo apt-get update
-          sudo apt-get install -y fdroidserver apksigner default-jdk python3-pip
+          mkdir -p public/repo
+          cp android/app/build/outputs/apk/debug/app-debug.apk public/repo/bava-canvas.apk
           
-          # آپدیت کتابخانه Androguard به جدیدترین نسخه برای پشتیبانی از APKهای مدرن
-          sudo pip3 install --upgrade --ignore-installed androguard --break-system-packages
-
-      # ساخت کاتالوگ کاملاً اصولی با استفاده از دستورات بومی اف‌دروید
-      # ساخت کاتالوگ کاملاً اصولی با استفاده از دستورات بومی اف‌دروید
-      - name: Generate F-Droid Repo
-        run: |
-          mkdir -p public_html
-          cd public_html
-          
-          # مقداردهی اولیه مخزن اف‌دروید (ساخت خودکار کلید امنیتی)
-          fdroid init -d "CN=Bava Canvas, OU=App Repo"
-          
-          # کپی کردن فایل بیلد شده در پوشه مخزن
-          cp ../android/app/build/outputs/apk/debug/app-debug.apk repo/
-          
-          # آپدیت مخزن (این دستور تمام فایل‌های index-v2.json را می‌سازد)
-          fdroid update --create-metadata
-
-      # آپلود مستقیم پوشه ساخته شده با اکشن‌های رسمی گیت‌هاب
-      - name: Upload artifact for GitHub Pages
+      - name: Deploy
         uses: actions/upload-pages-artifact@v3
         with:
-          path: 'public_html'
-
-      - name: Deploy to GitHub Pages
-        uses: actions/deploy-pages@v4
+          path: 'public'
