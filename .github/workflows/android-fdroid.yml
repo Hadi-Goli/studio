@@ -45,7 +45,7 @@ jobs:
           npx cap add android
           npx cap sync
 
-      - name: Build APK with Gradle
+      - name: Build Release APK with Gradle
         run: |
           cd android
           # اعمال اصلاحیه کاتلین
@@ -67,15 +67,31 @@ jobs:
           sed -i "s/versionName \"1.0\"/versionName \"$APP_VERSION\"/g" app/build.gradle
           
           chmod +x gradlew
-          ./gradlew assembleDebug
+          # ساخت نسخه رسمی (Release)
+          ./gradlew assembleRelease
 
-      # به جای استفاده از fdroidserver، فقط فایل را در ساختار صفحات گیت‌هاب می‌گذاریم
-      - name: Deploy to GitHub Pages
+      # امضای فایل APK با گاوصندوق Secrets گیت‌هاب
+      - name: Sign APK
+        uses: r0adkll/sign-android-release@v1
+        id: sign_app
+        with:
+          releaseDirectory: android/app/build/outputs/apk/release
+          signingKeyBase64: ${{ secrets.KEYSTORE_BASE64 }}
+          alias: ${{ secrets.KEY_ALIAS }}
+          keyStorePassword: ${{ secrets.KEYSTORE_PASSWORD }}
+          keyPassword: ${{ secrets.KEYSTORE_PASSWORD }}
+
+      - name: Prepare Pages Directory
         run: |
           mkdir -p public/repo
-          cp android/app/build/outputs/apk/debug/app-debug.apk public/repo/bava-canvas.apk
+          # کپی کردن فایل امضا شده نهایی به پوشه عمومی
+          cp ${{steps.sign_app.outputs.signedReleaseFile}} public/repo/bava-canvas.apk
           
-      - name: Deploy
+      - name: Upload Artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: 'public'
+
+      # اکشن مهمی که جا مونده بود! انتشار روی لینک مستقیم
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v4
